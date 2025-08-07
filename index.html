@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadFlow - HSR Motors Lead Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/2cc0cd14-5aab-42b9-9363-0f13676abd0b.png" alt="HSR Motors" class="nav-logo">
+            <h1>LeadFlow</h1>
+        </div>
+        <div class="nav-links">
+            <a href="#/dashboard" class="nav-link" data-route="dashboard">Dashboard</a>
+            <a href="#/leads" class="nav-link" data-route="leads">Leads</a>
+            <button class="btn btn--primary" id="new-lead-btn">+ New Lead</button>
+        </div>
+        <div class="nav-user">
+            <div class="user-avatar">
+                <span>MK</span>
+            </div>
+            <span class="user-name">S Manoj Kumar</span>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="app-content">
+        <!-- Dynamic content will be loaded here -->
+    </main>
+
+    <!-- New Lead Modal -->
+    <div id="new-lead-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Lead</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="new-lead-form" class="lead-form">
+                <div class="form-step active" data-step="1">
+                    <h3>Contact Information</h3>
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Lead Source *</label>
+                        <select class="form-control" name="source" required>
+                            <option value="">Select Source</option>
+                            <option value="Website">Website</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="Google Ads">Google Ads</option>
+                            <option value="Walk-in">Walk-in</option>
+                            <option value="Referral">Referral</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-step" data-step="2">
+                    <h3>Vehicle Interest</h3>
+                    <div class="form-group">
+                        <label class="form-label">Interested Vehicle *</label>
+                        <select class="form-control" name="vehicle_interest" required>
+                            <option value="">Select Vehicle</option>
+                            <option value="Honda City">Honda City</option>
+                            <option value="Maruti Swift">Maruti Swift</option>
+                            <option value="Toyota Fortuner">Toyota Fortuner</option>
+                            <option value="Hyundai Creta">Hyundai Creta</option>
+                            <option value="Tata Nexon">Tata Nexon</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Budget Range *</label>
+                        <select class="form-control" name="budget_range" required>
+                            <option value="">Select Budget</option>
+                            <option value="₹5-8 Lakhs">₹5-8 Lakhs</option>
+                            <option value="₹8-12 Lakhs">₹8-12 Lakhs</option>
+                            <option value="₹12-18 Lakhs">₹12-18 Lakhs</option>
+                            <option value="₹18-25 Lakhs">₹18-25 Lakhs</option>
+                            <option value="₹25+ Lakhs">₹25+ Lakhs</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-step" data-step="3">
+                    <h3>Qualification & Notes</h3>
+                    <div class="form-group">
+                        <label class="form-label">Assigned To</label>
+                        <select class="form-control" name="assigned_to">
+                            <option value="Priya Sharma">S Manoj Kumar</option>
+                            <option value="Rahul Singh">Rahul Singh</option>
+                            <option value="Amit Gupta">Amit Gupta</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" name="notes" rows="3" placeholder="Any additional information..."></textarea>
+                    </div>
+                    <div class="lead-score-preview">
+                        <h4>Lead Score: <span id="score-preview">Medium</span></h4>
+                        <p class="score-explanation">Score is automatically calculated based on budget and urgency</p>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn--secondary" id="prev-step">Previous</button>
+                    <button type="button" class="btn btn--primary" id="next-step">Next</button>
+                    <button type="submit" class="btn btn--primary hidden" id="submit-lead">Create Lead</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Confirmation Dialog -->
+    <div id="confirm-modal" class="modal hidden">
+        <div class="modal-content modal-small">
+            <div class="modal-body">
+                <h3 id="confirm-title">Confirm Action</h3>
+                <p id="confirm-message">Are you sure you want to proceed?</p>
+                <div class="modal-actions">
+                    <button class="btn btn--secondary" id="confirm-cancel">Cancel</button>
+                    <button class="btn btn--primary" id="confirm-ok">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
